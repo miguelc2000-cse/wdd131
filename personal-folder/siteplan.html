@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>StudyQuest | Site Plan</title>
+    <link rel="stylesheet" href="styles/site-plan.css">
+  </head>
+  <body>
+    <header>
+      <h1>StudyQuest</h1>
+      <p>WDD 131 · Final project site plan</p>
+    </header>
+    <main>
+      <section>
+        <h2>Purpose and audience</h2>
+        <p>The idea of the tool is simple. Since I'm not the best at keeping track, StudyQuest should help students organize assignments, manage deadlines, track academic progress and earn experience points by completing tasks. It's intended for high school and college students who want a simple, interactive way to manage academic responsibilities and stay motivated.</p>
+      </section>
+      <section>
+        <h2>Description of dynamic elements</h2>
+        <ul>
+          <li>Add, edit, delete and complete assignments using a validated form and DOM event listeners.</li>
+          <li>Search by title or course, filter by pending, completed or overdue status, and sort by deadline or priority.</li>
+          <li>Calculate total, completed and pending tasks, completion percentage, XP and level. Completed tasks award 10, 20 or 30 XP by priority; level is 1 + floor(XP / 100). XP is derived from current completed tasks, preventing duplicate rewards.</li>
+          <li>Start, pause and reset a 25-minute focus timer using a single interval.</li>
+          <li>Toggle light and dark themes and save tasks and theme in localStorage.</li>
+        </ul>
+        <p>JavaScript will use task objects, a tasks array, filter(), sort(), reduce(), and forEach(), multiple functions, conditional branching, DOM selection, DOM updates and event listeners.</p>
+      </section>
+      <section>
+        <h2>Pseudocode – Computational Thinking</h2>
+        <pre>INITIALIZE
+  Load tasks and theme from localStorage; use defaults if missing or invalid
+  Select DOM elements and attach event listeners
+  Render dashboard
+-ON ADD OR EDIT
+  Read title, course, due date and priority
+  IF required values are invalid: show error and stop
+  IF editing: update matching task by ID
+  ELSE: create task object with unique ID and completed = false
+  Save tasks and render dashboard
+-ON COMPLETE OR DELETE
+  Find task by ID
+  IF completing: toggle completed
+  ELSE IF deletion confirmed: remove task
+  Save tasks and render dashboard
+RENDER DASHBOARD
+  Filter tasks by search and selected status
+  Overdue = not completed AND due date before local today
+  Sort a copy by selected deadline or priority
+  Clear task list; forEach visible task, create DOM elements safely
+  IF no matching tasks: display empty state
+  Count all tasks and completed tasks using filter
+  IF total is zero: progress = 0
+  ELSE: progress = round(completed / total * 100)
+  Reduce completed tasks to XP using priority weights
+  Level = 1 + floor(XP / 100)
+  Update counters, progress bar and level in DOM
+-ON TIMER START
+  IF already running: stop handler
+  Start interval; decrement seconds and update display each second
+  IF seconds reaches zero: clear interval and show completion message
+-ON PAUSE: clear interval
+-ON RESET: clear interval; set seconds to 1500; update display
+-ON THEME CHANGE: toggle theme; save preference</pre>
+      </section>
+      <section>
+        <h2>Wireframes</h2>
+        <p>One responsive dashboard: mobile stacks sections vertically; desktop uses a two-column layout with summary cards above. The final app will include an original lightweight book illustration.</p>
+        <figure><img src="images/desktop.svg" alt="Desktop dashboard wireframe with summary cards, assignments, progress and timer">
+          <figcaption>Desktop layout</figcaption>
+        </figure>
+        <figure class="mobile"><img src="images/mobile.svg" alt="Mobile dashboard wireframe with vertically stacked sections">
+          <figcaption>Mobile layout</figcaption>
+        </figure>
+      </section>
+      <section>
+        <h2>UML class diagram</h2>
+        <p>Logical components are represented as classes; implementation may use ordinary JavaScript objects and functions.</p>
+        <figure><img src="images/uml.svg" alt="StudyQuest coordinates TaskManager, ProgressTracker, FocusTimer and StorageManager. TaskManager owns zero or more Tasks and uses StorageManager. ProgressTracker uses Task.">
+          <figcaption>Application structure</figcaption>
+        </figure>
+      </section>
+      <section>
+        <h2>Planned file structure</h2>
+        <pre>studyquest/
+  site-plan.html
+  app-plan.html (alternate assignment filename)
+  index.html (future application)
+  styles/
+    site-plan.css
+    main.css (future)
+  scripts/
+    app.js (future)
+  images/
+    desktop.svg
+    mobile.svg
+    uml.svg
+    book.svg (future)</pre>
+      </section>
+    </main>
+    <footer>StudyQuest - Miguel C.</footer>
+  </body>
+</html>

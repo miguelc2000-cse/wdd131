@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Organize assignments and track your academic progress with StudyQuest.">
+    <title>StudyQuest | Student Dashboard</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <script src="scripts/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="header-inner">
+        <h1>StudyQuest</h1>
+        <div class="header-actions">
+          <span id="level">Level 1</span>
+          <button id="theme" type="button">Dark mode</button>
+        </div>
+      </div>
+    </header>
+    <main>
+
+      <!-- Welcome section -->
+      <section class="hero">
+        <div>
+          <h2>Your study adventure</h2>
+          <p>Stay organized, complete tasks, and level up!</p>
+        </div>
+        <img src="images/book.svg" alt="An open book" width="100" height="80">
+      </section>
+
+      <!-- Assignment statistics -->
+      <section class="stats" aria-label="Assignment statistics">
+        <div>
+          <h2>Total tasks</h2>
+          <strong id="total">0</strong>
+        </div>
+        <div>
+          <h2>Completed</h2>
+          <strong id="completed">0</strong>
+        </div>
+        <div>
+          <h2>Pending</h2>
+          <strong id="pending">0</strong>
+        </div>
+        <div>
+          <h2>Experience</h2>
+          <strong id="xp">0 XP</strong>
+        </div>
+      </section>
+
+      <!-- Assignment dashboard -->
+      <div class="dashboard">
+        <section class="panel">
+          <div class="section-heading">
+            <h2>My assignments</h2>
+            <button id="add" type="button">+ Add task</button>
+          </div>
+
+          <!-- Assignment form -->
+          <form id="task-form" hidden>
+            <h3 id="form-title">New assignment</h3>
+            <label for="title">Assignment</label>
+            <input id="title" required maxlength="100">
+            <label for="course">Course</label>
+            <input id="course" required maxlength="60">
+            <label for="due">Due date</label>
+            <input id="due" type="date" required>
+            <label for="priority">Priority</label>
+            <select id="priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+            <div class="actions">
+              <button type="submit">Save task</button>
+              <button type="button" id="cancel" class="secondary">Cancel</button>
+            </div>
+          </form>
+
+          <!-- Search and filters -->
+          <div class="filters">
+            <div>
+              <label for="search">Search</label>
+              <input id="search" type="search" placeholder="Search assignments">
+            </div>
+            <div>
+              <label for="filter">Status</label>
+              <select id="filter">
+                <option value="all">All tasks</option>
+                <option value="pending">Pending</option>
+                <option value="completed">Completed</option>
+                <option value="overdue">Overdue</option>
+              </select>
+            </div>
+            <div>
+              <label for="sort">Sort by</label>
+              <select id="sort">
+                <option value="date">Due date</option>
+                <option value="priority">Priority</option>
+                <option value="title">Title</option>
+              </select>
+            </div>
+          </div>
+          <p id="notice" role="status"></p>
+
+          <!-- Assignment list -->
+          <ul id="tasks"></ul>
+        </section>
+
+        <!-- Progress and timer -->
+        <aside>
+          <section class="panel">
+            <h2>Academic progress</h2>
+            <p id="progress-text">0 of 0 completed</p>
+            <progress id="progress" value="0" max="100" aria-label="Assignment completion"></progress>
+            <p id="percent">0% complete</p>
+            <p id="next-level">100 XP to next level</p>
+          </section>
+
+          <!-- Focus timer -->
+          <section class="panel timer">
+            <h2>Focus timer</h2>
+            <p>Take 25 minutes to focus on your work.</p>
+            <div id="clock" role="timer">25:00</div>
+            <div class="actions">
+              <button id="start">Start</button>
+              <button id="pause" class="secondary">Pause</button>
+              <button id="reset" class="secondary">Reset</button>
+            </div>
+            <p id="timer-status" role="status"></p>
+          </section>
+        </aside>
+      </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+      <p>StudyQuest | WDD 131 Final Project | <a href="site-plan.html">Site Plan Here!</a>
+      </p>
+    </footer>
+  </body>
+</html>
